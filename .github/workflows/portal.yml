@@ -8,11 +8,11 @@ permissions:
   pages: write
   id-token: write
 concurrency:
-  group: portal-pages
+  group: portal-pages-${{ github.ref_name }}-mac
   cancel-in-progress: false
 jobs:
   deploy:
-    runs-on: ubuntu-24.04-arm
+    runs-on: macos-15
     timeout-minutes: 8
     environment:
       name: github-pages
